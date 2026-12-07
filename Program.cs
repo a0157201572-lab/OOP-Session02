@@ -40,7 +40,211 @@
 
             #endregion
 
-            #region part 2
+            #region part 2 Q5
+
+            //{
+            //    Smart_Delivery.DeliveryCenter center =
+            //        new Smart_Delivery.DeliveryCenter();
+
+            //    Console.Write("Enter Center Name: ");
+            //    center.CenterName = Console.ReadLine();
+
+            //    for (int i = 0; i < 3; i++)
+            //    {
+            //        Console.WriteLine("\nEnter Shipment " + (i + 1) + " Data");
+
+            //        Console.Write("Tracking Code: ");
+            //        string code = Console.ReadLine();
+
+            //        Console.Write("Description: ");
+            //        string description = Console.ReadLine();
+
+            //        Console.Write("Weight: ");
+            //        double weight = Convert.ToDouble(Console.ReadLine());
+
+            //        Console.Write("Delivery Fee: ");
+            //        decimal fee = Convert.ToDecimal(Console.ReadLine());
+
+            //        Console.Write("City: ");
+            //        string city = Console.ReadLine();
+
+            //        Console.Write("Street: ");
+            //        string street = Console.ReadLine();
+
+            //        Console.Write("Building Number: ");
+            //        int building = Convert.ToInt32(Console.ReadLine());
+
+            //        Smart_Delivery.DeliveryAddress address =
+            //            new Smart_Delivery.DeliveryAddress(city, street, building);
+
+            //        Smart_Delivery.Shipment shipment;
+
+            //        if (i == 0)
+            //        {
+            //            shipment = new Smart_Delivery.StandardShipment(
+            //                code, description, weight, fee, address);
+            //        }
+            //        else if (i == 1)
+            //        {
+            //            Console.Write("Extra Fee: ");
+            //            decimal extraFee = Convert.ToDecimal(Console.ReadLine());
+
+            //            shipment = new Smart_Delivery.ExpressShipment(
+            //                code, description, weight, fee, address, extraFee);
+            //        }
+            //        else
+            //        {
+            //            Console.Write("Destination Country: ");
+            //            string country = Console.ReadLine();
+
+            //            Console.Write("Customs Fee: ");
+            //            decimal customsFee = Convert.ToDecimal(Console.ReadLine());
+
+            //            shipment = new Smart_Delivery.InternationalShipment(
+            //                code, description, weight, fee, address,
+            //                country, customsFee);
+            //        }
+
+            //        if (center.AddShipment(shipment))
+            //            Console.WriteLine("Shipment added successfully.");
+            //        else
+            //            Console.WriteLine("Delivery Center is full.");
+            //    }
+
+            //    Console.WriteLine("\n--- All Shipments ---");
+            //    center.PrintAllShipments();
+
+            //    Console.Write("\nEnter a tracking code to search: ");
+            //    string searchCode = Console.ReadLine();
+
+            //    Smart_Delivery.Shipment found = center[searchCode];
+
+            //    if (found.TrackingCode != null)
+            //    {
+            //        Console.WriteLine("Shipment found:");
+            //        found.PrintShipment();
+            //    }
+            //    else
+            //    {
+            //        Console.WriteLine("Shipment not found.");
+            //    }
+
+            //    Console.Write("\nEnter tracking code to remove: ");
+            //    string removeCode = Console.ReadLine();
+
+            //    if (center.RemoveShipment(removeCode))
+            //        Console.WriteLine("Shipment removed successfully.");
+            //    else
+            //        Console.WriteLine("Shipment not found.");
+
+            //    Console.WriteLine("\n--- Remaining Shipments ---");
+            //    center.PrintAllShipments();
+            //}
+
+
+
+
+            {
+                Smart_Delivery.DeliveryCenter center =
+                    new Smart_Delivery.DeliveryCenter();
+
+                Console.Write("Enter Center Name: ");
+                center.CenterName = Console.ReadLine();
+
+                for (int i = 0; i < 3; i++)
+                {
+                    Console.WriteLine("\nEnter Shipment " + (i + 1) + " Data");
+
+                    Console.Write("Tracking Code: ");
+                    string code = Console.ReadLine();
+
+                    Console.Write("Description: ");
+                    string description = Console.ReadLine();
+
+                    Console.Write("Weight: ");
+                    double weight = Convert.ToDouble(Console.ReadLine());
+
+                    Console.Write("Delivery Fee: ");
+                    decimal fee = Convert.ToDecimal(Console.ReadLine());
+
+                    Console.Write("City: ");
+                    string city = Console.ReadLine();
+
+                    Console.Write("Street: ");
+                    string street = Console.ReadLine();
+
+                    Console.Write("Building Number: ");
+                    int building = Convert.ToInt32(Console.ReadLine());
+
+                    Smart_Delivery.DeliveryAddress address =
+                        new Smart_Delivery.DeliveryAddress(city, street, building);
+
+                    Smart_Delivery.Shipment shipment;
+
+                    if (i == 0)
+                    {
+                        shipment = new Smart_Delivery.StandardShipment(
+                            code, description, weight, fee, address);
+                    }
+                    else if (i == 1)
+                    {
+                        Console.Write("Extra Fee: ");
+                        decimal extraFee = Convert.ToDecimal(Console.ReadLine());
+
+                        shipment = new Smart_Delivery.ExpressShipment(
+                            code, description, weight, fee, address, extraFee);
+                    }
+                    else
+                    {
+                        Console.Write("Destination Country: ");
+                        string country = Console.ReadLine();
+
+                        Console.Write("Customs Fee: ");
+                        decimal customsFee = Convert.ToDecimal(Console.ReadLine());
+
+                        shipment = new Smart_Delivery.InternationalShipment(
+                            code, description, weight, fee, address,
+                            country, customsFee);
+                    }
+
+                    if (center.AddShipment(shipment))
+                        Console.WriteLine("Shipment added successfully.");
+                    else
+                        Console.WriteLine("Delivery Center is full.");
+                }
+
+                Console.WriteLine("\n--- All Shipments ---");
+                center.PrintAllShipments();
+
+                Console.Write("\nEnter a tracking code to search: ");
+                string searchCode = Console.ReadLine();
+
+                Smart_Delivery.Shipment found = center[searchCode];
+
+                if (found.TrackingCode != null)
+                {
+                    Console.WriteLine("Shipment found:");
+                    found.PrintShipment();
+                }
+                else
+                {
+                    Console.WriteLine("Shipment not found.");
+                }
+
+                Console.Write("\nEnter tracking code to remove: ");
+                string removeCode = Console.ReadLine();
+
+                if (center.RemoveShipment(removeCode))
+                    Console.WriteLine("Shipment removed successfully.");
+                else
+                    Console.WriteLine("Shipment not found.");
+
+                Console.WriteLine("\n--- Remaining Shipments ---");
+                center.PrintAllShipments();
+            }
+
+
+
 
 
 

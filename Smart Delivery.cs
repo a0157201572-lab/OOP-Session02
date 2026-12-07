@@ -130,5 +130,199 @@ namespace OOP_Assignment_02
                 Console.WriteLine("Estimated Cost: " + EstimatedCost + " EGP");
             }
         }
+        // Question 2: create 3 shipment types.
+
+        // StandardShipment class
+        public class StandardShipment : Shipment
+        {
+            public StandardShipment(
+                string trackingCode,
+                string description,
+                double weight,
+                decimal deliveryFee,
+                DeliveryAddress destination)
+                : base(trackingCode, description, weight, deliveryFee, destination)
+            {
+            }
+        }
+
+        // ExpressShipment class
+        public class ExpressShipment : Shipment
+        {
+            private decimal extraFee;
+
+            public decimal ExtraFee
+            {
+                get { return extraFee; }
+                set
+                {
+                    if (value >= 0)
+                        extraFee = value;
+                }
+            }
+
+            public override decimal EstimatedCost
+            {
+                get
+                {
+                    return DeliveryFee + ((decimal)Weight * 5) + ExtraFee;
+                }
+            }
+
+            public ExpressShipment(
+                string trackingCode,
+                string description,
+                double weight,
+                decimal deliveryFee,
+                DeliveryAddress destination,
+                decimal extraFee)
+                : base(trackingCode, description, weight, deliveryFee, destination)
+            {
+                ExtraFee = extraFee;
+            }
+        }
+
+        // InternationalShipment class
+
+        public class InternationalShipment : Shipment
+        {
+            private string destinationCountry;
+            private decimal customsFee;
+
+            public string DestinationCountry
+            {
+                get { return destinationCountry; }
+                set
+                {
+                    if (!string.IsNullOrWhiteSpace(value))
+                        destinationCountry = value;
+                }
+            }
+
+            public decimal CustomsFee
+            {
+                get { return customsFee; }
+                set
+                {
+                    if (value >= 0)
+                        customsFee = value;
+                }
+            }
+
+            public override decimal EstimatedCost
+            {
+                get
+                {
+                    return DeliveryFee + ((decimal)Weight * 5) + CustomsFee;
+                }
+            }
+
+            public InternationalShipment(
+                string trackingCode,
+                string description,
+                double weight,
+                decimal deliveryFee,
+                DeliveryAddress destination,
+                string destinationCountry,
+                decimal customsFee)
+                : base(trackingCode, description, weight, deliveryFee, destination)
+            {
+                DestinationCountry = destinationCountry;
+                CustomsFee = customsFee;
+            }
+        }
+        // Question 3:  DeliveryCenter class
+
+        public class DeliveryCenter
+        {
+            public string CenterName { get; set; }
+
+            private Shipment[] shipments;
+            private int count;
+
+            public DeliveryCenter()
+            {
+                shipments = new Shipment[20];
+                count = 0;
+            }
+
+            
+            public Shipment this[int index]
+            {
+                get
+                {
+                    if (index >= 0 && index < count)
+                        return shipments[index];
+
+                    return default;
+                }
+                set
+                {
+                    if (index >= 0 && index < count)
+                        shipments[index] = value;
+                }
+            }
+
+            
+            public Shipment this[string trackingCode]
+            {
+                get
+                {
+                    for (int i = 0; i < count; i++)
+                    {
+                        if (shipments[i].TrackingCode == trackingCode)
+                            return shipments[i];
+                    }
+
+                    return default;
+                }
+            }
+
+            
+            public bool AddShipment(Shipment shipment)
+            {
+                if (count >= 20)
+                    return false;
+
+                shipments[count] = shipment;
+                count++;
+
+                return true;
+            }
+
+            
+            public bool RemoveShipment(string trackingCode)
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    if (shipments[i].TrackingCode == trackingCode)
+                    {
+                        for (int j = i; j < count - 1; j++)
+                        {
+                            shipments[j] = shipments[j + 1];
+                        }
+
+                        count--;
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+
+            
+            public void PrintAllShipments()
+            {
+                Console.WriteLine("Delivery Center: " + CenterName);
+
+                for (int i = 0; i < count; i++)
+                {
+                    Console.WriteLine("--------------------");
+                    shipments[i].PrintShipment();
+                }
+            }
+        }
+
+
     }
 }
